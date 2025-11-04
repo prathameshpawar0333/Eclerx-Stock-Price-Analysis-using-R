@@ -1,0 +1,70 @@
+---
+title: "Eclerx Stock Price Analysis"
+author: "Prathamesh Pawar"
+date: "`r Sys.Date()`"
+output: pdf_document
+---
+
+
+This is Executable project on analysis of the Stock prices of Eclerx
+Services LTD.
+
+Install the quantmod package
+
+```{r Install quantmod Package, echo=TRUE}
+options(repos = c(CRAN = "https://cloud.r-project.org"))
+
+install.packages("quantmod")
+
+library(quantmod)
+
+```
+
+```{r}
+getSymbols("ECLERX.NS", src = "yahoo", from = "2020-01-01", to =Sys.Date())
+
+```
+
+```{r}
+head(ECLERX.NS) 
+
+```
+
+```{r}
+chartSeries(ECLERX.NS, name = "Eclerx Service Ltd", theme =chartTheme("white"))
+
+```
+
+#analysis of last 60 days'
+
+Here we Plot Moving avg,Relative strength Index,MACD Indicator,
+Boolinger Band and Volatility.
+
+```{r}
+
+getSymbols("ECLERX.NS", src = "yahoo", from = "2025-08-01", to = Sys.Date()) 
+
+chartSeries(ECLERX.NS, name = "Eclerx Service Ltd") 
+
+addSMA(n=15)
+
+addSMA(n=7, col = "blue") 
+
+addRSI() 
+
+addMACD() 
+
+addBBands()
+
+
+art <- ATR(HLC(ECLERX.NS), n = 7) 
+
+head(art) 
+
+addTA(art$atr, col = "pink", legend = "ATR (7)")
+
+high_vol <- tail(art$atr, 30)
+
+plot(high_vol, main="Recent 30-day ATR(Volatility Levels)", col="red", type="l")
+
+```
